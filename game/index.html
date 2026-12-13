@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Catch — a moonlit fishing quest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="hud-title">🌕 Moonlit Catch</div>
+  <div class="hud-stat">SCORE <b id="score">0</b></div>
+  <div class="hud-stat">BEST <b id="best">0</b></div>
+  <div class="hud-stat">STREAK <b id="streak">—</b></div>
+  <div class="hud-stat">DEX <b id="dexCount">0/18</b></div>
+  <div class="hud-stat"><b id="clock">🌅 Dawn</b></div>
+  <div class="hud-stat spot"><b id="spotName">Willow Pond</b></div>
+</header>
+
+<main id="layout">
+  <section id="stage">
+    <canvas id="scene" width="960" height="600"></canvas>
+    <div id="card"><div id="cardBody"></div></div>
+    <div id="help">
+      <h2>How to fish</h2>
+      <p><b>1 · Cast.</b> Hold <kbd>Space</kbd> / mouse / touch to charge, release
+      in the <span class="gold">gold zone 68–88</span> for a perfect deep-water
+      cast (+50, rare fish far likelier). A shallow cast only stirs small fish.</p>
+      <p><b>2 · Strike.</b> Nibbles tease the bobber. When <b>STRIKE!</b> flashes,
+      press within 0.62–0.88 s (rarer fish, shorter window). Early scares it,
+      late loses it.</p>
+      <p><b>3 · Reel.</b> Hold to reel and raise tension, release to ease off.
+      The green zone reels fastest. Full tension snaps the line; a slack line
+      for 2.4 s lets it shake free. When the fish surges and leaps, let go!</p>
+      <p>Every cast advances the clock — dawn, noon, dusk, night. Rare fish
+      stir at dawn (×1.4), dusk (×1.6) and most of all at night (×2.2).</p>
+      <p><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> change spot · <kbd>D</kbd> fish dex ·
+      <kbd>M</kbd> mute · <kbd>H</kbd> help</p>
+    </div>
+    <p id="message"></p>
+    <button id="actionBtn" type="button">🎣 HOLD TO CAST · STRIKE · REEL</button>
+  </section>
+
+  <aside id="side">
+    <div class="panel">
+      <h3>Fishing spots <span class="keys">1 · 2 · 3</span></h3>
+      <button class="spot-btn active" type="button">🌿 Willow Pond <small>柳塘</small></button>
+      <button class="spot-btn" type="button">🗼 Coral Pier <small>珊瑚码头</small></button>
+      <button class="spot-btn" type="button">🌕 Moonlit Deep <small>月下深渊</small></button>
+    </div>
+
+    <div class="panel">
+      <h3>Cast power</h3>
+      <div class="bar" id="powerBar">
+        <div class="gold-zone"></div>
+        <div class="fill" id="powerFill"></div>
+      </div>
+      <div class="bar-labels"><span>shallow</span><span class="gold">gold 68–88</span><span>max</span></div>
+      <h3>Line tension</h3>
+      <div class="bar" id="tensionBar">
+        <div class="green-zone"></div>
+        <div class="fill" id="tensionFill"></div>
+      </div>
+      <div class="bar-labels"><span>slack</span><span class="green">green 35–75</span><span>snap!</span></div>
+      <div id="slackWarn">⚠️ SLACK LINE — reel or lose it!</div>
+      <h3>Reel progress</h3>
+      <div class="bar"><div class="fill progress" id="progressFill"></div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Last catch</h3>
+      <div id="lastCatch">Nothing yet — the water is waiting.</div>
+    </div>
+
+    <div class="panel" id="dexPanel">
+      <h3>Fish dex <span class="keys">D</span></h3>
+      <div id="dexGrid"></div>
+    </div>
+
+    <div class="panel row">
+      <button id="muteBtn" type="button">🔊 Sound (M)</button>
+      <button id="helpBtn" type="button">❓ Help (H)</button>
+    </div>
+    <p class="keys-hint">Space / mouse / touch = one button for everything.<br>
+    1/2/3 spots · D dex · M mute · H help</p>
+  </aside>
+</main>
+
+<script type="module" src="src/shots.js"></script>
+</body>
+</html>
